@@ -23,9 +23,9 @@ export function Stepper({ phase }: { phase: Phase }) {
         return (
           <li key={p} className="flex items-center gap-1.5">
             <span
-              className={`rounded px-2 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+              className={`rounded-full px-2.5 py-1 text-[12px] font-medium whitespace-nowrap transition ${
                 now
-                  ? 'bg-accent-dim text-accent-hi ring-1 ring-accent/40'
+                  ? 'bg-text-hi text-white'
                   : done
                     ? 'text-paid'
                     : 'text-text-faint'
@@ -88,16 +88,16 @@ export function Gauges({ pool }: { pool: Pool }) {
       <div className="rounded-card border border-border bg-surface-1 p-4">
         <div className="flex items-end justify-between">
           <div>
-            <div className="nums font-mono text-[32px] leading-none font-medium text-text-hi">
+            <div className="nums text-[40px] leading-none font-medium tracking-[-0.02em] text-text-hi">
               {money(pool.collected_cents)}
             </div>
-            <div className="nums mt-1 font-mono text-[12px] text-text-dim">
+            <div className="nums mt-2 text-[13px] text-text-dim">
               of {money(pool.target_cents)} · {pool.paid_count} of {pool.n} paid
             </div>
           </div>
-          <div className="nums font-mono text-[13px] text-text-dim">{pct}%</div>
+          <div className="nums text-[13px] font-medium text-text-dim">{pct}%</div>
         </div>
-        <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-3">
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-3">
           <div
             className="h-full rounded-full bg-paid transition-[width] duration-700 ease-out"
             style={{ width: `${pct}%` }}
@@ -111,27 +111,27 @@ export function Gauges({ pool }: { pool: Pool }) {
         }`}
       >
         <div className="flex items-baseline justify-between">
-          <span className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+          <span className="text-[13px] font-medium text-text-hi">
             {open ? 'Deadline in' : 'Deadline'}
           </span>
           {pool.clock_scale > 1 && (
             <span
-              className="nums rounded border border-border bg-surface-3 px-1.5 py-px font-mono text-[10px] text-text-faint"
+              className="nums rounded-full border border-border px-2 py-px text-[11px] text-text-faint"
               title={`A demo pool: ${realLeft}s of real time is rendered as the span the organizer asked for.`}
             >
-              demo clock ×{pool.clock_scale}
+              demo · sped up ×{pool.clock_scale}
             </span>
           )}
         </div>
         <div
-          className={`nums mt-1 font-mono text-[28px] leading-none font-medium ${
+          className={`nums mt-2 text-[28px] leading-none font-medium tracking-[-0.01em] ${
             urgent ? 'text-danger' : 'text-text-hi'
           }`}
         >
           {open ? label(shown) : pool.deadline_label || 'passed'}
         </div>
         {pool.clock_scale > 1 && open && (
-          <div className="nums mt-1.5 font-mono text-[11px] text-text-faint">
+          <div className="nums mt-2 text-[12px] text-text-faint">
             {realLeft}s of real time · {pool.deadline_label}
           </div>
         )}
@@ -152,13 +152,13 @@ export function Authority() {
   return (
     <div className="overflow-hidden rounded-card border border-border bg-surface-1">
       <div className="border-b border-border px-3 py-2">
-        <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+        <h2 className="text-[13px] font-medium text-text-hi">
           What the agent can change
         </h2>
       </div>
       <table className="w-full text-left text-[11px]">
         <thead>
-          <tr className="text-[10px] tracking-[0.1em] text-text-faint uppercase">
+          <tr className="text-[12px] text-text-faint">
             <th className="px-3 py-1.5 font-semibold">Agent</th>
             <th className="px-3 py-1.5 font-semibold">Code only</th>
           </tr>

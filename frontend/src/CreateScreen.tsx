@@ -67,111 +67,145 @@ export default function CreateScreen({ onStart }: { onStart: (poolId: string) =>
     }
   }
 
+  const field =
+    'mt-2 w-full resize-y rounded-ctl border border-border bg-surface-2 px-3.5 py-3 text-[15px] leading-relaxed text-text-hi outline-none transition focus:border-text-dim focus:bg-surface-1'
+
   return (
-    <div className="mx-auto max-w-3xl px-5 py-10 sm:py-16">
-      <header>
-        <h1 className="text-[28px] leading-tight font-semibold tracking-tight text-text-hi sm:text-[34px]">
-          Potluck
+    <div className="mx-auto grid max-w-[1120px] gap-10 px-5 py-10 sm:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <header className="lg:pt-2">
+        <div className="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="" className="h-7 w-7" />
+          <span className="text-[15px] font-semibold tracking-tight text-text-hi">Potluck</span>
+        </div>
+        <h1 className="mt-8 text-[34px] leading-[1.1] font-medium tracking-[-0.02em] text-text-hi sm:text-[44px]">
+          A group money pool that an AI agent runs for you.
         </h1>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-text-dim">
-          Collect money from a group for one purpose. An AI agent sends PayPal invoices,
-          reminds people who haven't paid, and at the deadline either pays the recipient or
-          refunds everyone.
+        <p className="mt-4 max-w-md text-[16px] leading-relaxed text-text-dim">
+          Describe what you're collecting for and when it should go ahead. The agent handles
+          the invoices, the reminders and the final call.
         </p>
+
+        <ol className="mt-8 max-w-md divide-y divide-border border-y border-border">
+          {[
+            ['Invoices', 'It splits the amount and sends a PayPal invoice to each person.'],
+            ['Reminders', "It writes to whoever hasn't paid, in its own words."],
+            ['Decision', 'At the deadline it pays the recipient or refunds everyone.'],
+          ].map(([t, d], i) => (
+            <li key={t} className="flex gap-4 py-3.5">
+              <span className="nums w-5 shrink-0 font-mono text-[12px] leading-6 text-text-faint">
+                0{i + 1}
+              </span>
+              <span className="text-[14px] leading-6">
+                <span className="font-medium text-text-hi">{t}. </span>
+                <span className="text-text-dim">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
       </header>
 
-      <div className="mt-8 flex flex-wrap gap-2">
-        {PRESETS.map((p) => (
-          <button
-            key={p.label}
-            onClick={() => {
-              setGoal(p.goal)
-              setPolicy(p.policy)
-            }}
-            className={`rounded-ctl border px-3 py-2 text-left transition ${
-              goal === p.goal && policy === p.policy
-                ? 'border-accent/50 bg-accent-dim'
-                : 'border-border bg-surface-1 hover:border-border-strong'
-            }`}
-          >
-            <span className="block text-[12px] font-medium text-text-hi">{p.label}</span>
-            <span className="block text-[11px] text-text-faint">{p.hint}</span>
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-6 space-y-4">
-        <label className="block">
-          <span className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-            What are you collecting for
-          </span>
-          <textarea
-            value={goal}
-            onChange={(e) => setGoal(e.target.value)}
-            rows={3}
-            maxLength={600}
-            className="mt-1.5 w-full resize-y rounded-ctl border border-border bg-surface-1 px-3 py-2.5 text-[14px] leading-relaxed text-text-hi outline-none transition focus:border-accent/50"
-          />
-        </label>
-
-        <label className="block">
-          <span className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-            When should it go ahead — and what if it doesn't
-          </span>
-          <textarea
-            value={policy}
-            onChange={(e) => setPolicy(e.target.value)}
-            rows={3}
-            maxLength={400}
-            className="mt-1.5 w-full resize-y rounded-ctl border border-border bg-surface-1 px-3 py-2.5 text-[14px] leading-relaxed text-text-hi outline-none transition focus:border-accent/50"
-          />
-          <span className="mt-1 block text-[11px] text-text-faint">
-            Write it the way you'd tell a friend: a head count, an amount you'd cover
-            yourself, an exception for one person. The agent decides based on these words.
-          </span>
-        </label>
-      </div>
-
-      {cast.length > 0 && (
-        <div className="mt-6 rounded-card border border-border bg-surface-1 p-3">
-          <div className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-            Who's in
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {cast.map((c) => (
-              <span
-                key={c.cid}
-                className="rounded border border-border bg-surface-2 px-2 py-1 font-mono text-[11px] text-text"
-                title={c.email_masked}
+      <section className="rounded-hero border border-border bg-surface-1 p-5 sm:p-7">
+        <div className="text-[13px] font-medium text-text-hi">Start from an example</div>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {PRESETS.map((p) => {
+            const on = goal === p.goal && policy === p.policy
+            return (
+              <button
+                key={p.label}
+                onClick={() => {
+                  setGoal(p.goal)
+                  setPolicy(p.policy)
+                }}
+                aria-pressed={on}
+                className={`rounded-ctl border px-3 py-2 text-left transition ${
+                  on
+                    ? 'border-text-hi bg-text-hi text-white'
+                    : 'border-border bg-surface-1 hover:border-border-strong'
+                }`}
               >
-                <span className="text-text-faint">{c.cid}</span> {c.name}
-              </span>
-            ))}
+                <span className={`block text-[13px] font-medium ${on ? 'text-white' : 'text-text-hi'}`}>
+                  {p.label}
+                </span>
+                <span className={`block text-[12px] ${on ? 'text-white/70' : 'text-text-faint'}`}>
+                  {p.hint}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        <div className="mt-7 space-y-5">
+          <label className="block">
+            <span className="text-[13px] font-medium text-text-hi">What are you collecting for?</span>
+            <textarea
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+              rows={4}
+              maxLength={600}
+              className={field}
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[13px] font-medium text-text-hi">
+              When should it go ahead, and what if it doesn't?
+            </span>
+            <textarea
+              value={policy}
+              onChange={(e) => setPolicy(e.target.value)}
+              rows={4}
+              maxLength={400}
+              className={field}
+            />
+            <span className="mt-1.5 block text-[12px] leading-relaxed text-text-faint">
+              Write it the way you'd tell a friend: a head count, an amount you'd cover
+              yourself, an exception for one person. The agent decides based on these words.
+            </span>
+          </label>
+        </div>
+
+        {cast.length > 0 && (
+          <div className="mt-6 border-t border-border pt-5">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[13px] font-medium text-text-hi">Who's in</span>
+              <span className="text-[12px] text-text-faint">PayPal sandbox accounts</span>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {cast.map((c) => (
+                <span
+                  key={c.cid}
+                  className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-[13px] text-text"
+                  title={c.email_masked}
+                >
+                  {c.name}
+                </span>
+              ))}
+            </div>
+            <p className="mt-2 text-[12px] leading-relaxed text-text-faint">
+              The agent can only invoice people on this list.
+            </p>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-text-faint">
-            Demo contributors with PayPal sandbox accounts. The agent can only invoice
-            people on this list.
+        )}
+
+        {err && (
+          <p className="mt-5 rounded-ctl border border-danger/30 bg-danger-dim px-3 py-2 text-[13px] text-danger">
+            {err}
+          </p>
+        )}
+
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <button
+            onClick={start}
+            disabled={busy || goal.trim().length < 10 || policy.trim().length < 5}
+            className="shrink-0 rounded-full bg-text-hi px-7 py-3 text-[15px] font-medium whitespace-nowrap text-white transition hover:bg-black disabled:opacity-40"
+          >
+            {busy ? 'Starting…' : 'Start the pool'}
+          </button>
+          <p className="text-[12px] leading-relaxed text-text-faint">
+            PayPal sandbox, no real money. A demo pool's three days take about 90 seconds.
           </p>
         </div>
-      )}
-
-      {err && (
-        <p className="mt-4 rounded-ctl border border-danger/30 bg-danger-dim px-3 py-2 text-[13px] text-danger">
-          {err}
-        </p>
-      )}
-
-      <button
-        onClick={start}
-        disabled={busy || goal.trim().length < 10 || policy.trim().length < 5}
-        className="mt-6 w-full rounded-ctl bg-accent px-4 py-3 text-[15px] font-semibold text-white transition hover:bg-accent-hi disabled:opacity-40 sm:w-auto sm:px-6"
-      >
-        {busy ? 'Starting…' : 'Start the pool'}
-      </button>
-      <p className="mt-3 text-[11px] text-text-faint">
-        Uses the PayPal sandbox, so no real money moves. A demo pool's three days take about
-        90 seconds.
-      </p>
+      </section>
     </div>
   )
 }

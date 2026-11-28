@@ -59,6 +59,12 @@ function Args({ args }: { args: unknown }) {
   )
 }
 
+/** remind_contributors -> Remind contributors */
+function toolName(tool?: string): string {
+  const t = (tool || '').replace(/_/g, ' ')
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
 function Card({ item }: { item: TraceItem }) {
   const k = KIND[item.kind]
   const isGuard = item.kind === 'guard'
@@ -84,9 +90,9 @@ function Card({ item }: { item: TraceItem }) {
               isGuard ? 'text-guard' : item.kind === 'step' ? 'text-accent-hi' : 'text-text-hi'
             }`}
           >
-            {item.kind === 'step' ? item.tool : item.title}
+            {item.kind === 'step' ? toolName(item.tool) : item.title}
           </span>
-          <span className="shrink-0 font-mono text-[10px] tracking-wide text-text-faint uppercase">
+          <span className="shrink-0 text-[11px] text-text-faint">
             {k.label}
           </span>
         </div>
@@ -144,9 +150,9 @@ export default function Trace({ items }: { items: TraceItem[] }) {
   }, [items.length])
 
   return (
-    <div className="flex min-h-0 flex-col overflow-hidden rounded-card border border-border bg-surface-1/50">
+    <div className="flex min-h-0 flex-col overflow-hidden rounded-card border border-border bg-surface-1">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
-        <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+        <h2 className="text-[13px] font-medium text-text-hi">
           Agent log
 
         </h2>

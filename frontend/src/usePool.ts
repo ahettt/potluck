@@ -138,9 +138,14 @@ function apply(s: PoolState, ev: Ev): PoolState {
       })
       break
 
-    case 'agent_wake':
-      push({ kind: 'wake', title: `Woken: ${TRIGGER_NAME[str('trigger')] || str('trigger')}` })
+    case 'agent_wake': {
+      // An episode start has already said why the agent woke; don't say it twice.
+      const last = next.trace[next.trace.length - 1]
+      if (!(last && last.kind === 'episode' && last.title.startsWith('Woken'))) {
+        push({ kind: 'wake', title: `Woken: ${TRIGGER_NAME[str('trigger')] || str('trigger')}` })
+      }
       break
+    }
 
     case 'ledger_init': {
       if (pool) {

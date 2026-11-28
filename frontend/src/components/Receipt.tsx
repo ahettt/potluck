@@ -45,28 +45,28 @@ export default function Receipt({ r }: { r: R }) {
   return (
     <section className="overflow-hidden rounded-card border border-border bg-surface-1">
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-        <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+        <h2 className="text-[13px] font-medium text-text-hi">
           Receipt
         </h2>
         <button
           onClick={download}
-          className="rounded-ctl border border-border-strong bg-surface-3 px-2.5 py-1 text-[11px] font-medium text-text-hi transition hover:border-accent/40 hover:text-accent-hi"
+          className="rounded-full border border-border-strong px-3 py-1 text-[12px] font-medium text-text-hi transition hover:border-text-dim"
         >
-          download JSON
+          Download JSON
         </button>
       </div>
 
       <div className="grid grid-cols-3 divide-x divide-border border-b border-border">
         {[
-          ['in', r.inflow_cents, 'text-text-hi'],
-          ['out', r.outflow_cents, 'text-text-hi'],
-          ['delta', r.delta_cents, balanced ? 'text-paid' : 'text-guard'],
+          ['Collected', r.inflow_cents, 'text-text-hi'],
+          ['Paid out', r.outflow_cents, 'text-text-hi'],
+          ['Difference', r.delta_cents, balanced ? 'text-paid' : 'text-guard'],
         ].map(([label, v, tone]) => (
           <div key={label as string} className="px-4 py-3">
-            <div className="text-[10px] tracking-[0.1em] text-text-faint uppercase">
+            <div className="text-[12px] text-text-faint">
               {label as string}
             </div>
-            <div className={`nums mt-0.5 font-mono text-[19px] font-medium ${tone as string}`}>
+            <div className={`nums mt-1 text-[22px] font-medium tracking-[-0.01em] ${tone as string}`}>
               {money(v as number)}
             </div>
           </div>
@@ -78,8 +78,10 @@ export default function Receipt({ r }: { r: R }) {
           balanced ? 'text-paid' : 'text-guard'
         }`}
       >
-        {balanced ? 'Balanced: ' : 'Retained: '}
-        <span className="text-text-dim">{r.delta_explained}</span>
+        {balanced ? '' : 'Retained: '}
+        <span className={balanced ? "" : "text-text-dim"}>
+          {balanced ? "Balanced to the cent" : r.delta_explained}
+        </span>
       </p>
 
       <div className="border-t border-border px-4 py-3">

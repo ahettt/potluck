@@ -26,11 +26,11 @@ export default function Escalated({
   const collected = Number(snapshot?.collected_cents ?? 0)
 
   return (
-    <section className="rise overflow-hidden rounded-hero border-2 border-guard/50 bg-guard-dim">
+    <section className="rise overflow-hidden rounded-hero border border-guard/40 bg-surface-1">
       <div className="px-5 py-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-ctl bg-guard/15 px-3 py-1.5 font-mono text-[16px] font-semibold tracking-[0.1em] text-guard">
-            ESCALATED
+          <span className="rounded-full bg-guard px-3.5 py-1 text-[15px] font-semibold text-white">
+            Needs a person
           </span>
           <span className="text-[13px] text-text">
             {reason || 'the deadline passed without a decision'}
@@ -68,7 +68,7 @@ export default function Escalated({
             }
           }}
           disabled={busy}
-          className="mt-4 rounded-ctl bg-guard px-4 py-2 text-[13px] font-semibold text-black transition hover:bg-guard/85 disabled:opacity-50"
+          className="mt-4 rounded-ctl bg-guard px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-guard/85 disabled:opacity-50"
         >
           {busy ? 'Submitting the refund…' : `Refund everyone ${money(collected)}`}
         </button>

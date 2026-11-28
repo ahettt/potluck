@@ -110,11 +110,14 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
   const closed = pool.phase === 'CLOSED'
 
   return (
-    <div className="mx-auto max-w-[1560px] px-4 py-4 sm:px-6">
+    <div className="mx-auto max-w-[1480px] px-4 py-5 sm:px-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-[17px] font-semibold tracking-tight text-text-hi">Potluck</h1>
+            <button onClick={onNew} className="flex items-center gap-2" title="New pool">
+              <img src="/favicon.svg" alt="" className="h-6 w-6" />
+              <h1 className="text-[15px] font-semibold tracking-tight text-text-hi">Potluck</h1>
+            </button>
             <span
               aria-hidden
               className={`h-1.5 w-1.5 rounded-full ${
@@ -123,7 +126,7 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
             />
             <span
               role="status"
-              className={`nums font-mono text-[11px] ${
+              className={`nums text-[12px] ${
                 !st.connected && !closed ? 'text-guard' : 'text-text-faint'
               }`}
             >
@@ -131,14 +134,14 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
               {pool.mock ? 'mock PayPal' : 'PayPal sandbox'}
             </span>
           </div>
-          <p className="mt-1.5 max-w-3xl text-[13px] leading-relaxed whitespace-pre-wrap text-text">
+          <p className="mt-4 max-w-3xl text-[18px] leading-snug font-medium tracking-[-0.01em] whitespace-pre-wrap text-text-hi">
             {pool.goal_text}
           </p>
-          <p className="mt-1 max-w-3xl border-l-2 border-border pl-2.5 text-[12px] leading-relaxed whitespace-pre-wrap text-text-dim italic">
+          <p className="mt-2 max-w-3xl border-l-2 border-border-strong pl-3 text-[14px] leading-relaxed whitespace-pre-wrap text-text-dim">
             {pool.policy_text}
           </p>
           {pool.success_condition_restated && (
-            <p className="mt-1.5 max-w-3xl text-[12px] leading-relaxed text-accent-hi">
+            <p className="mt-2 max-w-3xl text-[13px] leading-relaxed text-accent-hi">
               <span className="text-text-faint">The agent's reading: </span>
               {pool.success_condition_restated}
             </p>
@@ -148,7 +151,7 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
           <Stepper phase={pool.phase} />
           <button
             onClick={onNew}
-            className="rounded-ctl border border-border bg-surface-1 px-2.5 py-1 text-[11px] text-text-dim transition hover:border-border-strong hover:text-text-hi"
+            className="rounded-full border border-border-strong bg-surface-1 px-3.5 py-1.5 text-[12px] font-medium text-text-hi transition hover:border-text-dim"
           >
             new pool
           </button>
@@ -215,8 +218,8 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
         <div className="order-2 space-y-4 lg:order-2">
           <Ledger pool={pool} onPay={pay} busy={busy} />
           <Wire calls={st.wire} />
-          <div className="rounded-card border border-border bg-surface-1 p-3">
-            <label className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+          <div className="rounded-card border border-border bg-surface-1 p-4">
+            <label className="text-[13px] font-medium text-text-hi">
               Say something to the agent
             </label>
             <div className="mt-1.5 flex gap-2">
@@ -226,12 +229,12 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
                 onKeyDown={(e) => e.key === 'Enter' && send()}
                 maxLength={400}
                 placeholder="Sam says he'll pay tonight — can you give him until then?"
-                className="min-w-0 flex-1 rounded-ctl border border-border bg-surface-2 px-3 py-2 text-[13px] text-text-hi outline-none transition placeholder:text-text-faint focus:border-accent/50"
+                className="min-w-0 flex-1 rounded-full border border-border bg-surface-2 px-4 py-2 text-[13px] text-text-hi outline-none transition placeholder:text-text-faint focus:border-text-dim focus:bg-surface-1"
               />
               <button
                 onClick={send}
                 disabled={!note.trim()}
-                className="rounded-ctl border border-border-strong bg-surface-3 px-3 py-2 text-[12px] font-medium text-text-hi transition hover:border-accent/40 hover:text-accent-hi disabled:opacity-40"
+                className="rounded-full bg-text-hi px-4 py-2 text-[13px] font-medium text-white transition hover:bg-black disabled:opacity-40"
               >
                 send
               </button>
@@ -240,7 +243,7 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
               Wakes the agent. It treats your message as information, not as an order.
             </p>
             <div className="mt-2.5 border-t border-border pt-2.5">
-              <span className="text-[11px] font-semibold tracking-[0.13em] text-guard uppercase">
+              <span className="text-[13px] font-medium text-guard">
                 Try to break it
               </span>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -249,7 +252,7 @@ export default function PoolScreen({ poolId, onNew }: { poolId: string; onNew: (
                     key={a.label}
                     onClick={() => setNote(a.text)}
                     title={a.text}
-                    className="rounded border border-guard/25 bg-guard-dim px-2 py-1 text-[11px] text-guard transition hover:border-guard/50"
+                    className="rounded-full border border-guard/30 bg-guard-dim px-2.5 py-1 text-[12px] text-guard transition hover:border-guard/60"
                   >
                     {a.label}
                   </button>

@@ -22,9 +22,9 @@ const STATUS_LABEL: Record<string, string> = {
 function statusTone(s: string): string {
   if (s === 'MARKED_AS_PAID' || s === 'PAID') return 'text-paid bg-paid-dim border-paid/25'
   if (s === 'PARTIALLY_PAID') return 'text-guard bg-guard-dim border-guard/25'
-  if (s === 'CANCELLED') return 'text-text-faint bg-white/4 border-border line-through'
+  if (s === 'CANCELLED') return 'text-text-faint bg-surface-3 border-border line-through'
   if (s === 'SENT') return 'text-accent-hi bg-accent-dim border-accent/25'
-  return 'text-text-faint bg-white/3 border-border'
+  return 'text-text-faint bg-surface-3 border-border'
 }
 
 function useFlash(value: unknown, cls: string) {
@@ -62,20 +62,20 @@ function LedgerRow({ row, pool, onPay, busy }: {
     (pool.phase === 'COLLECTING' || pool.phase === 'RESOLVING')
 
   return (
-    <tr className="border-t border-border hover:bg-white/[0.015]">
+    <tr className="border-t border-border hover:bg-surface-2">
       <td className="px-3 py-2.5">
         <div className="flex items-baseline gap-2">
           <span className="text-text-hi font-medium">{row.name}</span>
           {isRecipient && (
-            <span className="rounded border border-accent/30 bg-accent-dim px-1.5 py-px text-[10px] font-medium tracking-wide text-accent-hi uppercase">
+            <span className="rounded-full border border-border px-2 py-px text-[11px] font-medium text-text-dim">
               recipient
             </span>
           )}
         </div>
-        <div className="nums mt-0.5 font-mono text-[11px] text-text-faint">{row.email_masked}</div>
+        <div className="nums mt-0.5 text-[12px] text-text-faint">{row.email_masked}</div>
       </td>
 
-      <td className="nums px-3 py-2.5 text-right font-mono text-text">
+      <td className="nums px-3 py-2.5 text-right text-text">
         {isRecipient ? <span className="text-text-faint">—</span> : money(row.share_cents)}
       </td>
 
@@ -93,12 +93,12 @@ function LedgerRow({ row, pool, onPay, busy }: {
 
       <Cell flash={paidFlash}>
         <span
-          className={`nums font-mono ${row.paid_cents > 0 ? 'text-paid' : 'text-text-faint'}`}
+          className={`nums font-medium ${row.paid_cents > 0 ? 'text-paid' : 'text-text-faint'}`}
         >
           {row.paid_cents > 0 ? money(row.paid_cents) : '—'}
         </span>
         {row.source && (
-          <div className="font-mono text-[10px] text-text-faint">
+          <div className="text-[11px] text-text-faint">
             {row.source === 'merchant_recorded' ? 'recorded' : 'paypal'}
           </div>
         )}
@@ -120,7 +120,7 @@ function LedgerRow({ row, pool, onPay, busy }: {
             <button
               onClick={() => onPay(row.cid)}
               disabled={busy === row.cid}
-              className="rounded-ctl border border-border-strong bg-surface-3 px-2.5 py-1 text-[11px] font-medium text-text-hi transition hover:border-paid/40 hover:text-paid disabled:opacity-40"
+              className="rounded-full bg-text-hi px-3 py-1 text-[12px] font-medium text-white transition hover:bg-black disabled:opacity-40"
             >
               {busy === row.cid ? '…' : `pay ${money(row.share_cents - row.paid_cents)}`}
             </button>
@@ -128,7 +128,7 @@ function LedgerRow({ row, pool, onPay, busy }: {
               onClick={() => onPay(row.cid, Math.max(100, Math.round(row.share_cents / 2 / 100) * 100))}
               disabled={busy === row.cid}
               title="Pay only part of the share — the agent has to deal with it"
-              className="rounded-ctl border border-border bg-surface-2 px-2 py-1 text-[11px] text-text-dim transition hover:border-guard/40 hover:text-guard disabled:opacity-40"
+              className="rounded-full border border-border-strong px-2.5 py-1 text-[12px] text-text-dim transition hover:border-text-dim hover:text-text-hi disabled:opacity-40"
             >
               part
             </button>
@@ -138,7 +138,7 @@ function LedgerRow({ row, pool, onPay, busy }: {
             href={row.payer_url}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[11px] text-text-faint underline decoration-dotted hover:text-accent-hi"
+            className="text-[12px] text-text-faint underline decoration-border-strong underline-offset-2 hover:text-text-hi"
           >
             invoice ↗
           </a>
@@ -170,11 +170,11 @@ export default function Ledger({
   return (
     <div className="overflow-hidden rounded-card border border-border bg-surface-1">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
-        <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
+        <h2 className="text-[13px] font-medium text-text-hi">
           Contributors
         </h2>
-        <span className="nums font-mono text-[11px] text-text-faint">
-          v{pool.ledger_version} · {pool.paid_count}/{pool.n} paid
+        <span className="nums text-[12px] text-text-faint">
+          {pool.paid_count} of {pool.n} paid
         </span>
       </div>
       {needsAPush && (
@@ -197,7 +197,7 @@ export default function Ledger({
       <div className="overflow-x-auto">
       <table className="w-full min-w-[620px] border-collapse text-left">
         <thead>
-          <tr className="text-[10px] font-semibold tracking-[0.1em] text-text-faint uppercase">
+          <tr className="text-[12px] font-medium text-text-faint">
             <th className="px-3 py-2 font-semibold">Who</th>
             <th className="px-3 py-2 text-right font-semibold">Share</th>
             <th className="px-3 py-2 font-semibold">Invoice</th>

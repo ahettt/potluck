@@ -23,18 +23,18 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
 
   return (
     <section
-      className={`stamp overflow-hidden rounded-hero border-2 bg-surface-1 ${
-        release ? 'border-release/50' : 'border-unwind/50'
+      className={`stamp overflow-hidden rounded-hero border bg-surface-1 ${
+        release ? 'border-release/40' : 'border-unwind/40'
       }`}
     >
       <div className="px-5 py-4">
         <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`rounded-ctl px-3 py-1.5 font-mono text-[20px] font-semibold tracking-[0.1em] ${
-              release ? 'bg-release/15 text-release' : 'bg-unwind/15 text-unwind'
+            className={`rounded-full px-3.5 py-1 text-[15px] font-semibold tracking-[0.04em] ${
+              release ? 'bg-release text-white' : 'bg-unwind text-white'
             }`}
           >
-            {s.decision}
+            {release ? 'Released' : 'Refunded'}
           </span>
           <span className="text-[13px] text-text-dim">
             {release
@@ -42,10 +42,10 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
               : `${money(s.frozen_collected_cents)} returned, to the cent`}
           </span>
           <span className="ml-auto flex items-center gap-2">
-            <span className="rounded border border-paid/30 bg-paid-dim px-2 py-0.5 text-[11px] font-medium text-paid">
-              attested against PayPal
+            <span className="rounded-full border border-paid/30 bg-paid-dim px-2.5 py-0.5 text-[12px] font-medium text-paid">
+              checked against PayPal
             </span>
-            <span className="rounded border border-border bg-surface-3 px-2 py-0.5 font-mono text-[11px] text-text-faint">
+            <span className="rounded-full border border-border px-2.5 py-0.5 text-[12px] text-text-faint">
               decided by {s.decided_by || 'agent'}
             </span>
           </span>
@@ -77,7 +77,7 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
       </div>
 
       {s.batch_id && (
-        <div className="border-t border-border bg-black/25 px-5 py-3">
+        <div className="border-t border-border bg-surface-2 px-5 py-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="nums font-mono text-[12px] text-text-dim">
               payout batch · {s.items.length} item{s.items.length === 1 ? '' : 's'} ·{' '}
