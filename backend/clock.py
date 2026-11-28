@@ -4,8 +4,7 @@ A pool has ONE real absolute deadline in epoch seconds. `clock_scale` is display
 it compresses the countdown the UI renders and divides cooldowns so a 90-second demo
 feels like a three-day pool. The agent is always given real seconds — the unit it also
 sleeps in — so guards only ever clamp, never convert. Dual-clock arithmetic inside a
-guard is a silent demo-killer that only surfaces on camera; this module exists so there
-is exactly one place it could live, and it doesn't.
+guard is an easy bug to miss, so all of it lives in this one module.
 """
 from __future__ import annotations
 

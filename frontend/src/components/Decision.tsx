@@ -13,7 +13,7 @@ const ITEM_TONE: Record<string, string> = {
  *  `decision` is fired alone, on the validated decision, BEFORE any payout call, which
  *  is what buys this card its moment: nothing else is in flight while it lands. The
  *  per-item list below it describes items INSIDE one batch POST and says so — the wire
- *  lane shows exactly one POST /v1/payments/payouts and an attentive judge will check.
+ *  lane shows exactly one POST /v1/payments/payouts and an attentive reader will check.
  */
 export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
   const release = s.decision === 'RELEASE'

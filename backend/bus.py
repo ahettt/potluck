@@ -106,8 +106,7 @@ bus = EventBus()
 
 # --- Lane B: the PayPal wire ticker ------------------------------------------
 # Every REST call we make is streamed as it happens, with an `origin` saying who asked
-# for it. That is partly drama — one send_invoices turn becomes sixteen staggered frames —
-# and partly the honesty move that makes the rest of the claim checkable: a judge can
+# for it. One send_invoices turn becomes sixteen staggered frames, and anyone watching can
 # count the POSTs and see that six refunds are six items inside ONE batch call, not six
 # calls dressed up as one.
 #

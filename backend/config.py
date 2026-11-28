@@ -69,7 +69,7 @@ class Settings(BaseSettings):
     # --- Service limits -----------------------------------------------------
     per_ip_per_min: int = 10
     # One token window is shared by every live pool, so twenty of them starve each
-    # other: a judge's pool defers while someone else's spends the budget. Four is what
+    # other: a visitor's pool defers while someone else's spends the budget. Four is what
     # the 28k/minute window actually supports.
     max_live_pools: int = 4
     per_ip_live_pools: int = 2        # concurrent, not per minute

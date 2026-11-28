@@ -99,7 +99,7 @@ app.add_middleware(
 # --- rate limiting ----------------------------------------------------------
 # One window PER BUCKET per IP. Sharing a single window across endpoints meant the cheap
 # frequent calls (paying, messaging) consumed the allowance for the expensive rare one
-# (creating a pool), so a judge who clicked "pay as Maya" six times could not start a
+# (creating a pool), so a visitor who clicked "pay as Maya" six times could not start a
 # second pool.
 _ip_windows: dict[str, dict[str, deque]] = defaultdict(lambda: defaultdict(deque))
 
@@ -165,7 +165,7 @@ async def _project(pool: dict) -> dict:
     """The full state of a pool, for the first paint and as the SSE safety net.
 
     Everything the stream would have told a viewer who had been watching from the start,
-    computed from the rows rather than replayed — which is why a judge can open a shared
+    computed from the rows rather than replayed — which is why a visitor can open a shared
     link an hour late, or refresh mid-payout, and see the truth.
     """
     pid = pool["pool_id"]
@@ -327,7 +327,7 @@ async def stream_pool(pool_id: str, request: Request, from_seq: int = 0):
         # propagate into the generator being iterated. Without the aclose() the inner
         # one stays suspended holding its queue until garbage collection notices, which
         # is a leaked subscriber on every refresh, every phone that loses signal and
-        # every judge who closes the tab.
+        # every visitor who closes the tab.
         src = bus.stream(pool_id, from_seq=from_seq, idle_timeout=HEARTBEAT_S)
         try:
             async for ev in src:

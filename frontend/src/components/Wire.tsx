@@ -3,8 +3,7 @@ import type { WireCall } from '../types'
 
 /** Lane B — every real PayPal REST call, as it happens.
  *
- *  `origin` is the honesty move and the reason this strip is worth its space: a judge
- *  can see which calls the AGENT chose and which were mechanical polling, and can count
+ *  `origin` lets a reader see which calls the AGENT chose and which were mechanical polling, and can count
  *  the POSTs. Six refunds are six ITEMS inside one batch call — and this lane shows
  *  exactly one POST /v1/payments/payouts, which is what the section label says too.
  */

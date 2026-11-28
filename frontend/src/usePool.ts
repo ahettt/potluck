@@ -28,7 +28,7 @@ function money(c: number): string {
 /** Fold one frame into the projection.
  *
  *  The reducer is IDEMPOTENT and keyed on seq, because ?from_seq and the native
- *  Last-Event-ID both re-deliver frames the client may already have applied: a judge
+ *  Last-Event-ID both re-deliver frames the client may already have applied: a visitor
  *  who refreshes, or a phone that loses signal in a lift, must come back to the same
  *  screen rather than a double-counted one.
  */
@@ -272,7 +272,7 @@ function apply(s: PoolState, ev: Ev): PoolState {
       break
 
     case 'human_message':
-      // A judge's own words belong in the trace, right before whatever the agent does
+      // A visitor's own words belong in the trace, right before whatever the agent does
       // about them — that juxtaposition IS the demonstration.
       push({ kind: 'note', title: 'A human said', body: str('text') })
       break
@@ -383,7 +383,7 @@ export function usePool(poolId: string | null): PoolState & { reload: () => void
         if (ev.type === 'end') {
           // The server returns after the terminal sentinel, and EventSource treats a
           // closed connection as something to RETRY — so a finished pool would reconnect
-          // for ever, which is most of the pools a judge will open. Nothing more is
+          // for ever, which is most of the pools a visitor will open. Nothing more is
           // coming; hang up.
           es.close()
           setState((p) => ({ ...p, connected: false, ended: true }))

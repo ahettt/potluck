@@ -232,7 +232,7 @@ class Ticker:
         """One pass over every live pool. Returns what it did, which is what the tests read.
 
         Pools are served concurrently, a few at a time. Serially would be simpler, but a
-        judge's pool stuck behind three others would see its own countdown stutter — and
+        visitor's pool stuck behind three others would see its own countdown stutter — and
         the countdown is the demo. Each pool runs in its own task, which is also what
         keeps the `paypal_call` context variable from crossing between them.
         """

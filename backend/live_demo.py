@@ -2,8 +2,7 @@
 
 This is the rehearsal harness. It creates a pool, tails the SSE stream, pays as whichever
 contributors you name at whatever moment you choose, and stops when the pool closes — so
-the run that happens on camera is a run that has already happened here, several times,
-with the real model and the real PayPal sandbox.
+a full run with the real model and the real PayPal sandbox can be checked from a terminal.
 
     cd backend && ./.venv/bin/python live_demo.py                        # 4 of 5 pay -> RELEASE
     cd backend && ./.venv/bin/python live_demo.py --pay c1,c2            # short -> UNWIND

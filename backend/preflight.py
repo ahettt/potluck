@@ -179,7 +179,7 @@ async def check_paypal(rep: Report, pp, *, canary: bool) -> None:
     if terminal and not cleared:
         # This is the honest-degradation case the architecture planned for: the on-screen
         # claim becomes "payout batch created · N items" with real per-item statuses, and
-        # the film never says "refunds completed" unless the API said so.
+        # the UI never says "refunds completed" unless the API said so.
         rep.add("payouts: items CLEARED", BAD,
                 f"{statuses} — the finale must not claim refunds completed")
     elif cleared:

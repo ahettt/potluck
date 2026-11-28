@@ -25,7 +25,7 @@ Three consequences shape this file:
 
   * TOKENS ARE RATIONED BEFORE AN EPISODE STARTS, not throttled during one. A deferred
     episode that says "retry in 12s" is honest; an episode that stalls halfway through a
-    payout on camera is not.
+    payout is not.
 
 The organizer's own words are never parsed here or anywhere else. They are passed through
 as DATA, quoted back verbatim, and the decision they imply is the model's to make.

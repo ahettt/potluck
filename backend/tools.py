@@ -260,7 +260,7 @@ async def ledger_snapshot(ctx: ToolContext) -> dict:
     """The pool's live numbers, from the rows PayPal last confirmed.
 
     Public because the episode header, the wake digest and the ticker all quote it: one
-    definition means a judge comparing the banner, the agent's attestation and the
+    definition means a visitor comparing the banner, the agent's attestation and the
     model's own tool result finds no drift between them.
     """
     pool = await store.get_pool(ctx.pool_id)
@@ -427,7 +427,7 @@ async def _remind_contributors(ctx, args, pool):
             continue
         try:
             await ctx.pp.remind_invoice(inv["invoice_id"], note=note)
-        except Exception as e:
+        except Exception:
             blocked.append({"cid": cid, "reason": "SEND_FAILED"})
             continue
         await store.bump_reminder(ctx.pool_id, cid)
@@ -660,7 +660,7 @@ async def poll_payout(ctx, args, pool, *, origin: str = "settle",
 
     Public and shared: the model reaches it as `check_payout`, and the ticker calls it
     directly to reconcile a PENDING batch after a restart — by GET, never by re-POST.
-    One function means the numbers a judge sees are the same either way, and a crash
+    One function means the numbers a visitor sees are the same either way, and a crash
     mid-payout can never become a second payout.
     """
     s = await store.get_settlement(ctx.pool_id)

@@ -5,7 +5,7 @@ import type { CastMember } from './types'
 /** Three presets, each written to be falsifiable.
  *
  *  The twin is the point: identical numbers, one phrase changed, and the agent takes the
- *  opposite branch. A judge can run both and compare — no schema could hold the second
+ *  opposite branch. A visitor can run both and compare — no schema could hold the second
  *  condition, because it counts PEOPLE rather than money.
  */
 const PRESETS: { label: string; hint: string; goal: string; policy: string }[] = [

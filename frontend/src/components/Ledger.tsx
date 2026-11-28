@@ -5,7 +5,7 @@ import type { Pool, Row } from '../types'
 /** Lane C — the pool ledger.
  *
  *  Hand-rolled rather than a grid library, on purpose: the whole product is read off
- *  this table on camera, so every pixel of it is worth owning, and the one piece of
+ *  this table, so it is worth owning, and the one piece of
  *  behaviour a grid would have given us for free — a cell that flashes when it changes
  *  — is a CSS keyframe and a ref.
  */

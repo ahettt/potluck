@@ -193,7 +193,7 @@ def build_settlement_items(*, decision: str, payers: list[dict], recipient: dict
         # error. Refusing here used to leave the agent with no legal way to finish: it
         # decided correctly, was blocked, ran out of turns and the pool escalated. The
         # single most likely path through the public demo (create a pool and just watch)
-        # dead-ended in an amber banner, and a judge never saw a decision at all.
+        # dead-ended in an amber banner, and a visitor never saw a decision at all.
         return []
 
     if decision == "UNWIND":
