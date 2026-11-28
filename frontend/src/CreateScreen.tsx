@@ -35,7 +35,7 @@ const PRESETS: { label: string; hint: string; goal: string; policy: string }[] =
     label: 'Close enough',
     hint: 'organizer covers up to $20',
     goal:
-      'Ski cabin deposit for the trip — $45 each from the five of us, $180 to the owner, ' +
+      'Ski cabin deposit for the trip — $36 each from the five of us, $180 to the owner, ' +
       'needed before the weekend or we lose the booking.',
     policy:
       "Release it if we're within $20 of the total — I'll cover the rest myself. Below " +
