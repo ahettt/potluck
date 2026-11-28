@@ -5,6 +5,8 @@ Run: USE_MOCK_PAYPAL=1 ./.venv/bin/python tests/test_tools.py
 import asyncio, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 import clock, store, tools  # noqa: E402
 from bus import EventBus  # noqa: E402
 from paypal import get_paypal_client  # noqa: E402
@@ -139,9 +141,7 @@ async def main():
     await demo_clock(pp, b)
 
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        print("FAILED:", ", ".join(FAIL)); sys.exit(1)
+    report(PASS, FAIL)
 
 
 async def demo_clock(pp, b):
@@ -151,7 +151,7 @@ async def demo_clock(pp, b):
     question it was asked and useless for a demo nobody will watch for three days. A demo
     pool compresses the REAL horizon and derives the display scale from the ratio, so the
     countdown renders exactly the span the model asked for. Without this the pool's
-    climax is three days away and the film cannot exist.
+    decision is three days away.
     """
     print("\n-- the demo clock --")
     for demo, asked, want_real, want_scale in ((True, 259200, 90, 2880),
@@ -179,5 +179,9 @@ async def demo_clock(pp, b):
               bool(r.get("note")) == (want_scale > 1), r.get("note"))
 
 
-if __name__ == "__main__":
+def test_tools():
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    test_tools()

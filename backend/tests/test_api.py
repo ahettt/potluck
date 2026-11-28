@@ -1,6 +1,6 @@
 """The HTTP surface: creation, the repaint, the stream, and what must never leak.
 
-Two things here are worth more than the rest. First, resume: a judge WILL refresh, or open
+Two things here are worth more than the rest. First, resume: a visitor WILL refresh, or open
 a link we shared an hour ago, and both paths have to paint the truth — so the projection
 and the Last-Event-ID replay are tested against the same pool. Second, the email
 discipline: every contributor address is masked in every event and in every response,
@@ -21,6 +21,8 @@ Run: USE_MOCK_PAYPAL=1 ./.venv/bin/python tests/test_api.py
 import asyncio, json, os, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import httpx  # noqa: E402
 from fastapi import HTTPException  # noqa: E402
@@ -309,12 +311,12 @@ async def main_test():
         async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
             await endpoints(c, pp, tick, llm)
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        for f in FAIL:
-            print("  FAILED:", f)
-    sys.exit(1 if FAIL else 0)
+    report(PASS, FAIL)
+
+
+def test_api():
+    asyncio.run(main_test())
 
 
 if __name__ == "__main__":
-    asyncio.run(main_test())
+    test_api()

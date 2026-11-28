@@ -139,7 +139,7 @@ _write_lock = asyncio.Lock()
 
 # Columns added after the first deploy. CREATE TABLE IF NOT EXISTS does NOT add a column
 # to a database that already exists, so a schema change made this way is silently absent
-# on the server and fails later, inside the settle path, on camera. Each entry is applied
+# on the server and fails later, inside the settle path. Each entry is applied
 # idempotently at boot.
 MIGRATIONS: list[tuple[str, str, str]] = [
     ("invoices", "settled_cents", "INTEGER NOT NULL DEFAULT 0"),
@@ -166,9 +166,12 @@ async def _migrate(conn: aiosqlite.Connection) -> list[str]:
 async def init_db(path: str | None = None) -> aiosqlite.Connection:
     """Open (once) and migrate. WAL + busy_timeout so the ticker and a request can
     interleave without 'database is locked'."""
-    global _db
+    global _db, _write_lock
     if _db is not None:
         return _db
+    # A fresh lock per connection: an asyncio.Lock binds to the loop that first waits on
+    # it, so one created at import time breaks a second asyncio.run() in the same process.
+    _write_lock = asyncio.Lock()
     _db = await aiosqlite.connect(path or settings.db_path)
     _db.row_factory = aiosqlite.Row
     await _db.execute("PRAGMA journal_mode=WAL")

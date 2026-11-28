@@ -12,9 +12,11 @@ Three things are tested here and each one is a claim the README makes:
 
 Run: USE_MOCK_PAYPAL=1 ./.venv/bin/python tests/test_settle.py
 """
-import asyncio, json, os, re, sys, tempfile, time
+import asyncio, os, re, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aiosqlite  # noqa: E402
 import httpx  # noqa: E402
@@ -104,7 +106,7 @@ async def one_path():
           "return await execute_settlement(" in src)
 
     # Mock mode is supposed to need no credentials and no network at all. That claim is
-    # in the README and it is how a judge runs this repo, so it is worth an assertion
+    # in the README and it is how a reader runs this repo, so it is worth an assertion
     # rather than a promise: every outbound call is severed and the lifecycle still runs.
     from paypal import PayPalClient
     pp = PayPalClient()
@@ -487,12 +489,12 @@ async def main_test():
         await batch_completion()
         await migration()
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        for f in FAIL:
-            print("  FAILED:", f)
-    sys.exit(1 if FAIL else 0)
+    report(PASS, FAIL)
+
+
+def test_settle():
+    asyncio.run(main_test())
 
 
 if __name__ == "__main__":
-    asyncio.run(main_test())
+    test_settle()

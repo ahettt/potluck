@@ -11,8 +11,10 @@ Run: USE_MOCK_PAYPAL=1 ./.venv/bin/python tests/test_agent.py
 import asyncio, json, os, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 import agent_core, store, tools  # noqa: E402
-from agent_core import EpisodeResult, TokenMeter, run_episode  # noqa: E402
+from agent_core import TokenMeter, run_episode  # noqa: E402
 from bus import EventBus  # noqa: E402
 from config import settings  # noqa: E402
 from llm import LLMError  # noqa: E402
@@ -82,7 +84,7 @@ def history_is_valid(messages):
 
     This is the invariant that breaks a resume: Groq rejects a message list where a
     tool_call has no result, or a tool result has no call. A compaction bug here would
-    surface as a 400 on the wake, i.e. live, on camera, at the moment a payment lands.
+    surface as a 400 on the wake, at the moment a payment lands.
     """
     open_ids, pending = {}, None
     for m in messages:
@@ -548,12 +550,12 @@ async def main():
         await refusals(pp, b)
         await injection(pp, b)
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        for f in FAIL:
-            print("  FAILED:", f)
-    sys.exit(1 if FAIL else 0)
+    report(PASS, FAIL)
+
+
+def test_agent():
+    asyncio.run(main())
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    test_agent()

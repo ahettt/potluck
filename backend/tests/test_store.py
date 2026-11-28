@@ -5,6 +5,8 @@ Run: ./.venv/bin/python tests/test_store.py
 import asyncio, os, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 import store  # noqa: E402
 
 PASS, FAIL = [], []
@@ -94,11 +96,12 @@ async def main():
     check("ledger_version increments", v2 == v1 + 1, (v1, v2))
 
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        print("FAILED:", ", ".join(FAIL))
-        sys.exit(1)
+    report(PASS, FAIL)
+
+
+def test_store():
+    asyncio.run(main())
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    test_store()

@@ -12,6 +12,8 @@ Run: USE_MOCK_PAYPAL=1 ./.venv/bin/python tests/test_ticker.py
 import asyncio, json, os, sys, tempfile, time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import report  # noqa: E402
 import agent_core, bus as bus_mod, store, ticker, tools  # noqa: E402
 from bus import EventBus  # noqa: E402
 from config import settings  # noqa: E402
@@ -449,12 +451,12 @@ async def main():
         await locks_and_recovery(pp, b)
         await resilience(pp, b)
     await store.close_db()
-    print(f"\n{len(PASS)} passed, {len(FAIL)} failed")
-    if FAIL:
-        for f in FAIL:
-            print("  FAILED:", f)
-    sys.exit(1 if FAIL else 0)
+    report(PASS, FAIL)
+
+
+def test_ticker():
+    asyncio.run(main())
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    test_ticker()
