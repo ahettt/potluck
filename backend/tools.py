@@ -129,7 +129,7 @@ SCHEMAS = {
         "you are deciding on — they are checked against PayPal before anything moves. You "
         "do not specify amounts or destinations; those are computed from the ledger.",
         {"decision": {"type": "string", "enum": ["RELEASE", "UNWIND"]},
-         "reason": {"type": "string", "description": "Your reasoning, for the humans involved."},
+         "reason": {"type": "string", "description": "Your reasoning, for the humans involved. Write amounts in dollars, never in cents."},
          "policy_quote": {"type": "string",
                           "description": "The words from the organizer's condition that justify this."},
          "attest": {"type": "object", "description": "The numbers you are deciding on.",

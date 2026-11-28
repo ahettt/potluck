@@ -26,10 +26,11 @@ export default function Wire({ calls }: { calls: WireCall[] }) {
     <div className="overflow-hidden rounded-card border border-border bg-black/40">
       <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
         <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-          PayPal wire
+          PayPal API calls
+
         </h2>
         <span className="nums font-mono text-[10px] text-text-faint">
-          {calls.length} calls · {posts} POST · sandbox
+          {calls.length} calls · {posts} POST
         </span>
       </div>
       <div

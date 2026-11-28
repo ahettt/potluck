@@ -16,7 +16,7 @@ export function Stepper({ phase }: { phase: Phase }) {
   const i = PHASES.indexOf(phase)
   const escalated = phase === 'ESCALATED'
   return (
-    <ol className="flex items-center gap-1.5">
+    <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
       {PHASES.map((p, idx) => {
         const done = !escalated && idx < i
         const now = !escalated && idx === i
@@ -140,27 +140,27 @@ export function Gauges({ pool }: { pool: Pool }) {
   )
 }
 
-/** The sentence that ends the fraud question. */
+/** What the agent decides and what only code controls. */
 export function Authority() {
   const rows: [string, string][] = [
-    ['the split, and who receives', 'who has paid'],
-    ['what every invoice and nudge says', 'any amount in a payout'],
-    ['who to chase, and when to stop', 'any destination address'],
-    ['when to sleep and when to act', 'anyone outside the roster'],
-    ['RELEASE or UNWIND at the deadline', 'the ledger, in any way'],
+    ['the split and the recipient', 'who has paid'],
+    ['invoice and reminder wording', 'payout amounts'],
+    ['who to remind, and when', 'where money is sent'],
+    ['when to wait and when to act', 'who is in the pool'],
+    ['release or refund', 'the ledger'],
   ]
   return (
     <div className="overflow-hidden rounded-card border border-border bg-surface-1">
       <div className="border-b border-border px-3 py-2">
         <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-          What the agent controls
+          What the agent can change
         </h2>
       </div>
       <table className="w-full text-left text-[11px]">
         <thead>
           <tr className="text-[10px] tracking-[0.1em] text-text-faint uppercase">
-            <th className="px-3 py-1.5 font-semibold">Decides</th>
-            <th className="px-3 py-1.5 font-semibold">Cannot touch</th>
+            <th className="px-3 py-1.5 font-semibold">Agent</th>
+            <th className="px-3 py-1.5 font-semibold">Code only</th>
           </tr>
         </thead>
         <tbody>
@@ -173,10 +173,8 @@ export function Authority() {
         </tbody>
       </table>
       <p className="border-t border-border px-3 py-2 text-[11px] leading-relaxed text-text-faint">
-        No money-moving function takes an amount or an email address — read the signature
-        of <span className="font-mono text-text-dim">execute_settlement</span>. A refund is
-        each payer's PayPal-verified amount; a release goes to the recipient the organizer
-        named. The guardrail holds even if the model is adversarially controlled.
+        Refunds are what PayPal says each person paid. A payout goes to the recipient
+        chosen at the start. The agent has no tool that takes an amount or an address.
       </p>
     </div>
   )

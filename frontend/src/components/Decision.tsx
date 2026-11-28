@@ -64,14 +64,13 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
           >
             “{s.policy_quote}”
             <footer className="mt-1 text-[11px] not-italic text-text-faint">
-              — the organizer's own words, quoted by the agent. Nothing in this system
-              parses them.
+              — the organizer's condition, quoted by the agent
             </footer>
           </blockquote>
         )}
         {pool.success_condition_restated && (
           <p className="mt-3 rounded-ctl border border-border bg-surface-2 px-3 py-2 text-[12px] leading-relaxed text-text-dim">
-            <span className="text-text-faint">It committed to this interpretation at plan time: </span>
+            <span className="text-text-faint">Its reading at the start: </span>
             “{pool.success_condition_restated}”
           </p>
         )}
@@ -83,7 +82,7 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
             <h3 className="nums font-mono text-[12px] text-text-dim">
               payout batch · {s.items.length} item{s.items.length === 1 ? '' : 's'} ·{' '}
               {money(total)}
-              <span className="text-text-faint"> — one POST, {s.items.length} items</span>
+              
             </h3>
             <span className="nums font-mono text-[11px] text-text-faint">
               {s.batch_status}
@@ -109,8 +108,7 @@ export default function Decision({ pool, s }: { pool: Pool; s: Settlement }) {
             ))}
           </ul>
           <p className="nums mt-2 font-mono text-[10px] text-text-faint">
-            sender_batch_id {s.sender_batch_id} — derived from the pool and the branch, so a
-            retry is the same batch and can never pay twice
+            batch {s.sender_batch_id} · a retry reuses this id, so it can't pay twice
           </p>
         </div>
       )}

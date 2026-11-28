@@ -18,6 +18,24 @@ export type PoolState = {
 }
 
 const TRACE_CAP = 240
+
+const PHASE_NAME: Record<string, string> = {
+  DRAFT: 'Planning',
+  COLLECTING: 'Collecting',
+  RESOLVING: 'Deciding',
+  SETTLING: 'Paying out',
+  CLOSED: 'Closed',
+  ESCALATED: 'Escalated',
+}
+
+const TRIGGER_NAME: Record<string, string> = {
+  pool_created: 'new pool',
+  payment: 'payment',
+  tick: 'scheduled check',
+  deadline: 'deadline',
+  human: 'message',
+  payout: 'payout update',
+}
 const WIRE_CAP = 120
 
 function money(c: number): string {
@@ -49,11 +67,11 @@ function apply(s: PoolState, ev: Ev): PoolState {
 
     case 'phase':
       if (pool) pool.phase = str('to') as Phase
-      push({ kind: 'phase', title: `${str('from')} → ${str('to')}`, reason: str('reason') })
+      push({ kind: 'phase', title: `${PHASE_NAME[str('from')] || str('from')} → ${PHASE_NAME[str('to')] || str('to')}` })
       break
 
     case 'episode_start':
-      push({ kind: 'episode', title: `Woken by ${str('trigger')}` })
+      push({ kind: 'episode', title: `Woken: ${TRIGGER_NAME[str('trigger')] || str('trigger')}` })
       break
 
     case 'thought':
@@ -100,14 +118,14 @@ function apply(s: PoolState, ev: Ev): PoolState {
       break
 
     case 'episode_end':
-      push({ kind: 'episode', title: `Episode ended · ${str('reason')}`, turns: num('turns') })
+      push({ kind: 'episode', title: 'Back to waiting', turns: num('turns') })
       break
 
     case 'episode_deferred':
       push({
         kind: 'deferred',
-        title: 'Episode deferred',
-        body: `${str('reason')} — retrying in ${num('retry_in_s')}s. ${str('detail')}`,
+        title: 'Paused: model rate limit',
+        body: `Retrying in ${num('retry_in_s')}s.`,
       })
       break
 
@@ -121,7 +139,7 @@ function apply(s: PoolState, ev: Ev): PoolState {
       break
 
     case 'agent_wake':
-      push({ kind: 'wake', title: `Awake — ${str('trigger')}` })
+      push({ kind: 'wake', title: `Woken: ${TRIGGER_NAME[str('trigger')] || str('trigger')}` })
       break
 
     case 'ledger_init': {

@@ -19,6 +19,28 @@ const KIND: Record<TraceItem['kind'], { dot: string; label: string }> = {
   wake: { dot: 'bg-accent', label: 'awake' },
 }
 
+/** One line per element for list arguments (reminders, invoices), so the model's
+ *  per-person choices read as a list instead of a JSON blob. */
+function Value({ v }: { v: unknown }) {
+  if (typeof v === 'string') return <>{v}</>
+  if (Array.isArray(v) && v.every((x) => x && typeof x === 'object')) {
+    return (
+      <ul className="space-y-0.5">
+        {v.map((x, i) => {
+          const { cid, ...rest } = x as Record<string, unknown>
+          return (
+            <li key={i}>
+              {cid ? <span className="font-mono text-text-faint">{String(cid)} </span> : null}
+              {Object.values(rest).map((y) => (typeof y === 'string' ? y : JSON.stringify(y))).join(' · ')}
+            </li>
+          )
+        })}
+      </ul>
+    )
+  }
+  return <>{JSON.stringify(v)}</>
+}
+
 function Args({ args }: { args: unknown }) {
   if (!args || typeof args !== 'object') return null
   const entries = Object.entries(args as Record<string, unknown>)
@@ -29,7 +51,7 @@ function Args({ args }: { args: unknown }) {
         <div key={k} className="flex gap-2 text-[11px] leading-relaxed">
           <dt className="shrink-0 font-mono text-text-faint">{k}</dt>
           <dd className="min-w-0 break-words text-text">
-            {typeof v === 'string' ? v : JSON.stringify(v)}
+            <Value v={v} />
           </dd>
         </div>
       ))}
@@ -125,14 +147,15 @@ export default function Trace({ items }: { items: TraceItem[] }) {
     <div className="flex min-h-0 flex-col overflow-hidden rounded-card border border-border bg-surface-1/50">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
         <h2 className="text-[11px] font-semibold tracking-[0.13em] text-text-dim uppercase">
-          Agent trace
+          Agent log
+
         </h2>
         <span className="font-mono text-[11px] text-text-faint">{items.length}</span>
       </div>
       <div ref={box} className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {items.length === 0 ? (
           <p className="py-6 text-center text-[12px] text-text-faint">
-            Waiting for the agent to wake up.
+            Waiting for the agent.
           </p>
         ) : (
           <ol className="space-y-2">

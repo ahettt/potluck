@@ -13,7 +13,17 @@ type R = {
   provenance: Record<string, unknown>
 }
 
-/** The receipt: the artefact a sceptic can take away.
+const CHECK_LABEL: Record<string, string> = {
+  conservation: 'in equals out',
+  exact_refunds: 'exact refunds',
+  settle_once: 'settled once',
+  idempotent_batch_id: 'no double payout',
+  receiver_allowlist: 'known recipients only',
+  allowlist: 'known recipients only',
+  freeze_before_pay: 'roster frozen first',
+}
+
+/** The receipt: a summary anyone can download.
  *
  *  Inflow is what PayPal confirmed arrived. Outflow is the sum of the items written
  *  ahead of the batch. The delta must be zero — and if it is not, this says in words
@@ -68,7 +78,7 @@ export default function Receipt({ r }: { r: R }) {
           balanced ? 'text-paid' : 'text-guard'
         }`}
       >
-        {balanced ? 'Conservation holds: ' : 'Retained: '}
+        {balanced ? 'Balanced: ' : 'Retained: '}
         <span className="text-text-dim">{r.delta_explained}</span>
       </p>
 
@@ -77,9 +87,10 @@ export default function Receipt({ r }: { r: R }) {
           {r.invariants_checked.map((i) => (
             <span
               key={i}
-              className="rounded border border-paid/25 bg-paid-dim px-1.5 py-0.5 font-mono text-[10px] text-paid"
+              title={i}
+              className="rounded border border-paid/25 bg-paid-dim px-1.5 py-0.5 text-[11px] text-paid"
             >
-              {i}
+              ✓ {CHECK_LABEL[i] || i.replace(/_/g, ' ')}
             </span>
           ))}
         </div>
@@ -87,11 +98,11 @@ export default function Receipt({ r }: { r: R }) {
 
       <dl className="nums grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border px-4 py-3 font-mono text-[11px] sm:grid-cols-3">
         {[
-          ['real PayPal calls', num('paypal_calls')],
-          ['LLM turns', num('llm_turns')],
+          ['PayPal calls', num('paypal_calls')],
+          ['model turns', num('llm_turns')],
           ['episodes', num('episodes')],
           ['tokens', num('prompt_tokens') + num('completion_tokens')],
-          ['guards fired', num('guards_fired')],
+          ['blocked actions', num('guards_fired')],
           ['invoices', (p.invoice_ids as string[] | undefined)?.length ?? 0],
         ].map(([k, v]) => (
           <div key={k as string} className="flex justify-between gap-2">
@@ -106,7 +117,7 @@ export default function Receipt({ r }: { r: R }) {
         {p.payout_batch_id ? <div>batch {String(p.payout_batch_id)}</div> : null}
         <div>
           {String(p.paypal_env || 'sandbox')}
-          {p.mock ? ' · MOCK (no network)' : ' · real PayPal sandbox calls'}
+          {p.mock ? ' · mock PayPal' : ' · PayPal sandbox'}
         </div>
       </div>
     </section>
